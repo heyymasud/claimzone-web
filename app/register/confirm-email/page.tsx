@@ -1,5 +1,3 @@
-"use client";
-
 import ConfirmEmailClient from "./confirm-email-client";
 
 export default function ConfirmEmailPage({

@@ -18,7 +18,7 @@ export default function ConfirmEmailClient({
 	const params = use(searchParams);
 	const email = params.email || "";
 	const [canResend, setCanResend] = useState(false);
-	const [resendCooldown, setResendCooldown] = useState(0);
+	const [resendCooldown, setResendCooldown] = useState(30);
 	const { toast } = useToast();
 
 	useEffect(() => {

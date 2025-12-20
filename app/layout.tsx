@@ -6,6 +6,8 @@ import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { Toaster } from "@/components/ui/toaster";
+import QueryProvider from "@/components/providers/query-provider";
+import AuthListener from "@/components/auth/auth-listener";
 
 const _geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
@@ -28,9 +30,12 @@ export default function RootLayout({
 				className={`${_geist.variable} ${_geistMono.variable} font-sans antialiased flex flex-col min-h-screen`}
 			>
 				<Navbar />
-				<main className="flex-1">{children}</main>
+				<main className="flex-1">
+					<QueryProvider>{children}</QueryProvider>
+				</main>
 				<Footer />
 				<Toaster />
+				<AuthListener />
 				<Analytics />
 			</body>
 		</html>
