@@ -1,0 +1,92 @@
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { useLoginController } from "@/hooks/controllers/use-login-controller";
+
+export default function LoginForm() {
+	const {
+		email,
+		setEmail,
+		password,
+		setPassword,
+		error,
+		isLoading,
+		handleSubmit,
+	} = useLoginController();
+
+	return (
+		<Card className="p-8 border border-border/50 bg-card/50 backdrop-blur-sm">
+			<div className="mb-8">
+				<h1 className="text-3xl font-bold text-foreground mb-2">Welcome Back</h1>
+				<p className="text-muted-foreground">
+					Sign in to track your claimed giveaways
+				</p>
+			</div>
+
+			<form onSubmit={handleSubmit} className="space-y-4">
+				<div>
+					<label className="block text-sm font-medium text-foreground mb-2">
+						Email
+					</label>
+					<Input
+						type="email"
+						placeholder="you@example.com"
+						value={email}
+						onChange={e => setEmail(e.target.value)}
+						required
+						className="bg-input border-border/50"
+					/>
+				</div>
+
+				<div>
+					<label className="block text-sm font-medium text-foreground mb-2">
+						Password
+					</label>
+					<Input
+						type="password"
+						placeholder="••••••••"
+						value={password}
+						onChange={e => setPassword(e.target.value)}
+						required
+						className="bg-input border-border/50"
+					/>
+				</div>
+
+				{error && (
+					<div className="p-3 bg-destructive/10 border border-destructive/50 rounded-lg text-destructive text-sm">
+						{error}
+					</div>
+				)}
+
+				<Button
+					type="submit"
+					disabled={isLoading}
+					className="w-full bg-linear-to-r from-accent to-primary hover:from-accent/90 hover:to-primary/90 text-accent-foreground font-semibold"
+				>
+					{isLoading ? "Signing in..." : "Sign In"}
+				</Button>
+			</form>
+
+			<div className="mt-6 pt-6 border-t border-border/30">
+				<p className="text-center text-muted-foreground text-sm">
+					Don't have an account?{" "}
+					<Link
+						href="/register"
+						className="text-accent hover:text-accent/80 font-semibold transition-colors"
+					>
+						Create one
+					</Link>
+				</p>
+			</div>
+
+			<div className="mt-6 pt-6 border-t border-border/30">
+				<p className="text-center text-muted-foreground text-xs">
+					Demo credentials: test@example.com / password123
+				</p>
+			</div>
+		</Card>
+	);
+}
