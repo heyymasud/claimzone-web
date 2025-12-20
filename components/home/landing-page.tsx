@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
 import GiveawayCard from "@/components/giveaway-card";
 import WorthBanner from "@/components/worth-banner";
 import GiveawaySkeleton from "@/components/skeletons/giveaway-skeleton";
@@ -9,45 +8,31 @@ import ImageCarousel from "@/components/image-carousel";
 import CarouselSkeleton from "@/components/skeletons/carousel-skeleton";
 import WorthBannerSkeleton from "@/components/skeletons/worth-banner-skeleton";
 import Pagination from "@/components/pagination";
-import { useGiveaway } from "@/hooks/use-giveaway";
 import { Button } from "@/components/ui/button";
 import { RefreshCcw } from "lucide-react";
+import { useLandingController } from "@/hooks/controllers/use-landing-controller";
 
 export default function LandingPage() {
 	const {
-		giveaways,
+		loading,
+		carouselGiveaways,
 		totalWorth,
 		filteredGiveaways,
 		paginatedGiveaways,
 		totalPages,
 		startIndex,
 		endIndex,
+		currentPage,
+		setCurrentPage,
+		refreshGiveaways,
 		selectedPlatform,
 		setSelectedPlatform,
 		selectedType,
 		setSelectedType,
 		sortBy,
 		setSortBy,
-		currentPage,
-		setCurrentPage,
-		loading,
-		fetchGiveaways,
-		refreshGiveaways,
-	} = useGiveaway();
-
-	useEffect(() => {
-		fetchGiveaways();
-		const interval = setInterval(() => refreshGiveaways(), 10 * 60 * 1000);
-		return () => clearInterval(interval);
-	}, [fetchGiveaways, refreshGiveaways]);
-
-	const carouselGiveaways = giveaways.slice(0, 8);
-
-	const handleClearFilters = useCallback(() => {
-		setSelectedPlatform("");
-		setSelectedType("");
-		setSortBy("newest");
-	}, [setSelectedPlatform, setSelectedType, setSortBy]);
+		handleClearFilters,
+	} = useLandingController();
 
 	return (
 		<div className="min-h-screen bg-background">

@@ -1,35 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
+import { useLoginController } from "@/hooks/controllers/use-login-controller";
 
 export default function LoginForm() {
-	const [email, setEmail] = useState("");
-	const [password, setPassword] = useState("");
-	const [error, setError] = useState("");
-	const [isLoading, setIsLoading] = useState(false);
-	const router = useRouter();
-	const { login } = useAuth();
-
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault();
-		setError("");
-		setIsLoading(true);
-
-		try {
-			await login(email, password);
-			router.push("/");
-		} catch (err) {
-			setError(err instanceof Error ? err.message : "Login failed");
-		} finally {
-			setIsLoading(false);
-		}
-	};
+	const {
+		email,
+		setEmail,
+		password,
+		setPassword,
+		error,
+		isLoading,
+		handleSubmit,
+	} = useLoginController();
 
 	return (
 		<Card className="p-8 border border-border/50 bg-card/50 backdrop-blur-sm">
