@@ -1,4 +1,5 @@
 import type React from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -35,7 +36,9 @@ export default function RootLayout({
 				</main>
 				<Footer />
 				<Toaster />
-				<AuthListener />
+				<Suspense fallback={null}>
+					<AuthListener />
+				</Suspense>
 				<Analytics />
 			</body>
 		</html>
