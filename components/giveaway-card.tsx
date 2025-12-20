@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, memo } from "react";
 import type React from "react";
 
 import Link from "next/link";
@@ -9,58 +10,61 @@ import { useAuth } from "@/hooks/use-auth";
 import { Giveaway } from "@/types/giveaway";
 import { useRouter } from "next/navigation";
 
-export default function GiveawayCard({ giveaway }: { giveaway: Giveaway }) {
+const PLATFORM_COLORS: Record<string, string> = {
+	pc: "bg-blue-500",
+	steam: "bg-[#2F4F4F]",
+	"epic games store": "bg-purple-600",
+	gog: "bg-red-600",
+	ubisoft: "bg-blue-500",
+	origin: "bg-orange-600",
+	twitch: "bg-purple-500",
+	"playstation 5": "bg-blue-700",
+	"playstation 4": "bg-blue-700",
+	xbox: "bg-green-600",
+	"xbox one": "bg-green-600",
+	"xbox series x|s": "bg-green-600",
+	"nintendo switch": "bg-red-600",
+	android: "bg-green-600",
+	ios: "bg-blue-600",
+	"drm-free": "bg-green-600",
+};
+
+const TYPE_COLORS: Record<string, string> = {
+	game: "bg-accent",
+	dlc: "bg-secondary",
+	"early access": "bg-primary",
+	other: "bg-muted",
+};
+
+const getPlatformColor = (platform: string) => {
+	return PLATFORM_COLORS[platform.toLowerCase()] || "bg-muted";
+};
+
+function GiveawayCardBase({ giveaway }: { giveaway: Giveaway }) {
 	const { user, isFavorite, addFavorite, removeFavorite, favoriteLoading } =
 		useAuth();
 	const router = useRouter();
 
 	const isFavorited = isFavorite(giveaway.id);
 
-	const toggleFavorite = async (e: React.MouseEvent) => {
-		e.preventDefault();
-		if (!user) {
-			router.push("/login");
-			return;
-		}
+	const toggleFavorite = useCallback(
+		async (e: React.MouseEvent) => {
+			e.preventDefault();
+			if (!user) {
+				router.push("/login");
+				return;
+			}
 
-		if (isFavorited) {
-			await removeFavorite(giveaway.id);
-		} else {
-			await addFavorite(giveaway.id);
-		}
-	};
+			if (isFavorited) {
+				await removeFavorite(giveaway.id);
+			} else {
+				await addFavorite(giveaway.id);
+			}
+		},
+		[user, isFavorited, giveaway.id, removeFavorite, addFavorite, router]
+	);
 
-	const platformColors: Record<string, string> = {
-		pc: "bg-blue-500",
-		steam: "bg-[#2F4F4F]",
-		"epic games store": "bg-purple-600",
-		gog: "bg-red-600",
-		ubisoft: "bg-blue-500",
-		origin: "bg-orange-600",
-		twitch: "bg-purple-500",
-		"playstation 5": "bg-blue-700",
-		"playstation 4": "bg-blue-700",
-		xbox: "bg-green-600",
-		"xbox one": "bg-green-600",
-		"xbox series x|s": "bg-green-600",
-		"nintendo switch": "bg-red-600",
-		android: "bg-green-600",
-		ios: "bg-blue-600",
-		"drm-free": "bg-green-600",
-	};
-
-	const typeColors: Record<string, string> = {
-		game: "bg-accent",
-		dlc: "bg-secondary",
-		"early access": "bg-primary",
-		other: "bg-muted",
-	};
-
-	const handlePlatformColor = (platform: string) => {
-		return platformColors[platform.toLowerCase()] || "bg-muted";
-	};
-
-	const typeColor = typeColors[giveaway.type?.toLowerCase()] || "bg-muted";
+	const typeColor = TYPE_COLORS[giveaway.type?.toLowerCase()] || "bg-muted";
 
 	return (
 		<Link href={`/giveaway/${giveaway.id}`}>
@@ -108,7 +112,7 @@ export default function GiveawayCard({ giveaway }: { giveaway: Giveaway }) {
 							{giveaway.platforms?.split(",")?.map((platform, i) => (
 								<span
 									key={i}
-									className={`text-xs font-semibold text-white px-2 py-1 rounded ${handlePlatformColor(platform.trim())}`}
+									className={`text-xs font-semibold text-white px-2 py-1 rounded ${getPlatformColor(platform.trim())}`}
 								>
 									{platform.trim()}
 								</span>
@@ -141,3 +145,6 @@ export default function GiveawayCard({ giveaway }: { giveaway: Giveaway }) {
 		</Link>
 	);
 }
+
+const GiveawayCard = memo(GiveawayCardBase);
+export default GiveawayCard;

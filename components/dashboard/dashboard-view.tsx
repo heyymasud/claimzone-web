@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/hooks/use-auth";
@@ -16,8 +16,18 @@ export default function DashboardView() {
 		useAuth();
 	const { giveaways, loading } = useGiveaway();
 	const router = useRouter();
-	const [claimedGiveaways, setClaimedGiveaways] = useState<Giveaway[]>([]);
-	const [favoriteGiveaways, setFavoriteGiveaways] = useState<Giveaway[]>([]);
+	// Derived State for Claimed Giveaways
+	const claimedGiveaways = useMemo(() => {
+		if (!userStats?.claimed_giveaways) return [];
+		return giveaways.filter((g: Giveaway) =>
+			userStats.claimed_giveaways.includes(g.id)
+		);
+	}, [giveaways, userStats?.claimed_giveaways]);
+
+	// Derived State for Favorite Giveaways
+	const favoriteGiveaways = useMemo(() => {
+		return giveaways.filter((g: Giveaway) => userFavorites.includes(g.id));
+	}, [giveaways, userFavorites]);
 
 	useEffect(() => {
 		if (!user && initialized) {
@@ -29,38 +39,6 @@ export default function DashboardView() {
 			loadFavorites();
 		}
 	}, [user, initialized, userFavorites.length, loadFavorites, router]);
-
-	useEffect(() => {
-		const fetchGiveaways = async () => {
-			if (!initialized || !user) return;
-
-			try {
-				if (userStats?.claimed_giveaways) {
-					const claimed = giveaways.filter((g: Giveaway) =>
-						userStats.claimed_giveaways.includes(g.id)
-					);
-					setClaimedGiveaways(claimed);
-				}
-
-				if (userFavorites.length > 0) {
-					const favorites = giveaways.filter((g: Giveaway) =>
-						userFavorites.includes(g.id)
-					);
-					setFavoriteGiveaways(favorites);
-				}
-			} catch (error) {
-				console.error("Error fetching giveaways:", error);
-			}
-		};
-
-		fetchGiveaways();
-	}, [
-		user,
-		initialized,
-		userStats?.claimed_giveaways,
-		userFavorites,
-		giveaways,
-	]);
 
 	if (!user) {
 		return null;

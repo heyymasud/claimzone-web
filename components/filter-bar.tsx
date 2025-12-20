@@ -20,9 +20,6 @@ export default function FilterBar({
 	sortBy,
 	setSortBy,
 }: FilterBarProps) {
-	const hasActiveFilters =
-		selectedPlatform || selectedType || sortBy !== "newest";
-
 	return (
 		<div className="mb-8 space-y-4">
 			{/* Filter Controls */}
@@ -84,21 +81,19 @@ export default function FilterBar({
 				</div>
 
 				{/* Clear Filters Button */}
-				{hasActiveFilters && (
-					<div className="flex items-end">
-						<button
-							onClick={() => {
-								setSelectedPlatform("");
-								setSelectedType("");
-								setSortBy("newest");
-							}}
-							className="flex items-center gap-2 bg-muted text-foreground hover:bg-muted/80 px-4 py-2 rounded-lg transition-colors font-semibold"
-						>
-							<X className="w-4 h-4" />
-							Clear
-						</button>
-					</div>
-				)}
+				<div className="flex items-end">
+					<button
+						onClick={() => {
+							setSelectedPlatform("");
+							setSelectedType("");
+							setSortBy("newest");
+						}}
+						className="flex items-center gap-2 bg-muted text-foreground hover:bg-muted/80 px-4 py-2 rounded-lg transition-colors font-semibold"
+					>
+						<X className="w-4 h-4" />
+						Clear
+					</button>
+				</div>
 			</div>
 		</div>
 	);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 import GiveawayCard from "@/components/giveaway-card";
 import WorthBanner from "@/components/worth-banner";
 import GiveawaySkeleton from "@/components/skeletons/giveaway-skeleton";
@@ -42,6 +42,12 @@ export default function LandingPage() {
 	}, [fetchGiveaways, refreshGiveaways]);
 
 	const carouselGiveaways = giveaways.slice(0, 8);
+
+	const handleClearFilters = useCallback(() => {
+		setSelectedPlatform("");
+		setSelectedType("");
+		setSortBy("newest");
+	}, [setSelectedPlatform, setSelectedType, setSortBy]);
 
 	return (
 		<div className="min-h-screen bg-background">
@@ -125,11 +131,7 @@ export default function LandingPage() {
 							<div className="flex flex-col items-center justify-center py-20">
 								<p className="text-xl text-muted-foreground mb-4">No giveaways found</p>
 								<button
-									onClick={() => {
-										setSelectedPlatform("");
-										setSelectedType("");
-										setSortBy("newest");
-									}}
+									onClick={handleClearFilters}
 									className="text-primary hover:underline"
 								>
 									Clear filters
