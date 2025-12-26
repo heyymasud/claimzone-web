@@ -81,12 +81,6 @@ export default function LoginForm() {
 					</Link>
 				</p>
 			</div>
-
-			<div className="mt-6 pt-6 border-t border-border/30">
-				<p className="text-center text-muted-foreground text-xs">
-					Demo credentials: test@example.com / password123
-				</p>
-			</div>
 		</Card>
 	);
 }
